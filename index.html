@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Biblioteka Knjiga</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+ 
+    <nav class="taskbar">
+  <div class="taskbar-logo">📚 Biblioteka</div>
+
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" class="search-input" placeholder="Pretraži knjige, autore, žanrove..." />
+  </div>
+
+  <button class="btn-library" onclick="openModal('login')">
+    <span>＋</span> Moja biblioteka
+  </button>
+</nav>
+
+  <!-- HERO -->
+  <section class="hero" id="heroSection">
+    <div class="hero-text">
+      <h1>BIBLIOTEKA KNJIGA</h1>
+      <p>Otkrij svet knjiga na jednom mestu. Kreiraj svoj nalog, sačuvaj omiljene naslove i organizuj svoju ličnu biblioteku brzo i jednostavno.</p>
+      <button class="btn-prijavi" onclick="openModal('login')">Prijavi se</button>
+    </div>
+ 
+    <div class="hero-image">
+      <div class="book-card">
+        <img src="knjige.png" alt="Knjige" />
+      </div>
+      <div class="features-row">
+        <div class="feature-item">
+          <img src="slika1.png" alt="Velika biblioteka" />
+          <span>Velika<br>biblioteka</span>
+        </div>
+        <div class="feature-item">
+          <img src="slika2.png" alt="Lična kolekcija" />
+          <span>Lična<br>kolekcija</span>
+        </div>
+        <div class="feature-item">
+          <img src="slika3.png" alt="Žanrovi" />
+          <span>Veliki izbor<br>žanrova</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIBRARY SECTION -->
+<section id="librarySection" style="display:none;">
+  <div class="library-header">
+    <div>
+      <h2 class="library-title">Moja biblioteka</h2>
+      <p class="library-sub">Dodaj knjige koje čitaš ili si pročitao</p>
+    </div>
+  </div>
+  <div class="books-grid" id="booksGrid"></div>
+</section>
+ 
+  <!-- LOGIN MODAL -->
+  <div class="modal-overlay" id="loginModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('login')">&times;</button>
+    <h2>Dobrodošli</h2>
+    <p class="modal-subtitle">Prijavite se na vaš nalog</p>
+
+    <div class="alert-box" id="loginAlert">
+      <span class="alert-icon"></span>
+      <span id="loginAlertMsg"></span>
+    </div>
+
+    <div class="form-group">
+      <label>Email adresa</label>
+      <input type="email" id="loginEmail" placeholder="vas@email.com"
+             oninput="clearFieldError('loginEmail','loginEmailErr')" />
+      <div class="field-error" id="loginEmailErr"><span>⚠</span><span></span></div>
+    </div>
+    <div class="form-group">
+      <label>Šifra</label>
+      <input type="password" id="loginPassword" placeholder="••••••••"
+             oninput="clearFieldError('loginPassword','loginPassErr')" />
+      <div class="field-error" id="loginPassErr"><span>⚠</span><span></span></div>
+    </div>
+
+    <button class="btn-submit" onclick="validateLogin()">Prijavi se</button>
+
+    <div class="switch-link">
+      Nemate nalog? <a onclick="switchModal('login','register')">Registrujte se</a>
+    </div>
+  </div>
+</div>
+  <!-- REGISTER MODAL -->
+ <div class="modal-overlay" id="registerModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('register')">&times;</button>
+    <h2>Novi nalog</h2>
+    <p class="modal-subtitle">Kreirajte vaš nalog besplatno</p>
+
+    <div class="alert-box" id="registerAlert">
+      <span class="alert-icon"></span>
+      <span id="registerAlertMsg"></span>
+    </div>
+
+    <div class="form-group">
+      <label>Ime</label>
+      <input type="text" id="registerIme" placeholder="Vaše ime"
+             oninput="clearFieldError('registerIme','registerImeErr')" />
+      <div class="field-error" id="registerImeErr"><span>⚠</span><span></span></div>
+    </div>
+    <div class="form-group">
+      <label>Prezime</label>
+      <input type="text" id="registerPrezime" placeholder="Vaše prezime"
+             oninput="clearFieldError('registerPrezime','registerPrezimeErr')" />
+      <div class="field-error" id="registerPrezimeErr"><span>⚠</span><span></span></div>
+    </div>
+    <div class="form-group">
+      <label>Email adresa</label>
+      <input type="email" id="registerEmail" placeholder="vas@email.com"
+             oninput="clearFieldError('registerEmail','registerEmailErr')" />
+      <div class="field-error" id="registerEmailErr"><span>⚠</span><span></span></div>
+    </div>
+    <div class="form-group">
+      <label>Šifra</label>
+      <input type="password" id="registerPassword" placeholder="••••••••"
+             oninput="clearFieldError('registerPassword','registerPassErr')" />
+      <div class="field-error" id="registerPassErr"><span>⚠</span><span></span></div>
+    </div>
+
+    <button class="btn-submit" onclick="validateRegister()">Kreiraj nalog</button>
+
+    <div class="switch-link">
+      Već imate nalog? <a onclick="switchModal('register','login')">Prijavite se</a>
+    </div>
+  </div>
+</div>
+  <script src="script.js"></script>
+</body>
+</html>
